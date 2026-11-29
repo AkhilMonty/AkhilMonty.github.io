@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AkhilStudio | Crafting Digital Experiences</title>
+
+    <meta name="description"
+          content="AkhilStudio creates modern mobile applications and engaging digital experiences. Discover BLOCKFORGE, our premium Android puzzle game.">
+
+    <meta name="theme-color" content="#08111e">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #08111e;
+            color: #f4f7ff;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1100px, 90%);
+            margin: auto;
+        }
+
+        /* Navigation */
+
+        header {
+            padding: 22px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #21d4fd;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #aab8cc;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #21d4fd;
+        }
+
+        /* Hero */
+
+        .hero {
+            min-height: 520px;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            padding: 90px 0;
+            background:
+                radial-gradient(
+                    circle at 50% 35%,
+                    rgba(33,212,253,0.13),
+                    transparent 48%
+                );
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .eyebrow {
+            color: #21d4fd;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: clamp(42px, 8vw, 76px);
+            line-height: 1.12;
+            margin-bottom: 22px;
+        }
+
+        h1 span {
+            color: #21d4fd;
+        }
+
+        .hero p {
+            color: #aab8cc;
+            font-size: 18px;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 13px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+        }
+
+        .button-primary {
+            background: #21d4fd;
+            color: #08111e;
+        }
+
+        .button-secondary {
+            border: 1px solid #34445d;
+            color: #f4f7ff;
+        }
+
+        /* Sections */
+
+        section {
+            padding: 75px 0;
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            color: #aab8cc;
+            max-width: 650px;
+            margin-bottom: 35px;
+        }
+
+        /* About */
+
+        .about-box {
+            background: #101c2e;
+            border: 1px solid #23334b;
+            border-radius: 16px;
+            padding: 35px;
+        }
+
+        .about-box p {
+            color: #b5c2d5;
+        }
+
+        /* Project */
+
+        .project-card {
+            background: linear-gradient(145deg, #18253b, #101c2e);
+            border: 1px solid #2b3d58;
+            border-radius: 18px;
+            padding: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .project-info {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .project-label {
+            color: #21d4fd;
+            font-size: 12px;
+            letter-spacing: 3px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .project-card h3 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: #aab8cc;
+            margin-bottom: 20px;
+        }
+
+        .project-icon {
+            width: 125px;
+            height: 125px;
+            border-radius: 28px;
+            background: linear-gradient(145deg, #21d4fd, #6a5cff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 46px;
+            font-weight: 900;
+            color: #08111e;
+            box-shadow: 0 12px 40px rgba(33,212,253,0.18);
+        }
+
+        /* Contact */
+
+        .contact-box {
+            text-align: center;
+            background: #101c2e;
+            border: 1px solid #23334b;
+            border-radius: 16px;
+            padding: 45px 25px;
+        }
+
+        .contact-box p {
+            color: #aab8cc;
+            margin: 12px 0 25px;
+        }
+
+        .email {
+            color: #21d4fd;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        /* Footer */
+
+        footer {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        footer p {
+            color: #77869d;
+            font-size: 13px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 22px;
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #aab8cc;
+            font-size: 13px;
+        }
+
+        .footer-links a:hover {
+            color: #21d4fd;
+        }
+
+        @media (max-width: 600px) {
+            .nav-links {
+                gap: 12px;
+                justify-content: flex-end;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .project-card {
+                padding: 25px;
+            }
+
+            .project-icon {
+                width: 95px;
+                height: 95px;
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">Akhil<span>Studio</span></a>
+
+                <div class="nav-links">
+                    <a href="#about">About</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+
+            <div class="eyebrow">Independent App Developer</div>
+
+            <h1>
+                Crafting Digital<br>
+                <span>Experiences.</span>
+            </h1>
+
+            <p>
+                Welcome to AkhilStudio. We focus on building
+                thoughtful mobile applications that combine
+                modern design, meaningful functionality,
+                and enjoyable user experiences.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="button button-primary">
+                    Explore Projects
+                </a>
+
+                <a href="#contact" class="button button-secondary">
+                    Get in Touch
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+
+            <h2 class="section-title">About AkhilStudio</h2>
+
+            <p class="section-description">
+                Technology, creativity, and attention to detail
+                come together in every project.
+            </p>
+
+            <div class="about-box">
+                <p>
+                    AkhilStudio is an independent development studio
+                    focused on creating modern digital products and
+                    mobile applications. Our goal is to deliver
+                    experiences that are visually polished,
+                    intuitive to use, and thoughtfully developed.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+
+            <h2 class="section-title">Our Project</h2>
+
+            <p class="section-description">
+                Discover what we're building.
+            </p>
+
+            <div class="project-card">
+
+                <div class="project-info">
+
+                    <div class="project-label">
+                        ANDROID GAME
+                    </div>
+
+                    <h3>BLOCKFORGE</h3>
+
+                    <p>
+                        Shape Your Strategy. Build Your High Score.
+                        <br><br>
+                        BLOCKFORGE is a premium block puzzle game
+                        featuring crystal-inspired visuals,
+                        strategic gameplay, satisfying effects,
+                        combos, and local statistics.
+                        Designed for offline play.
+                    </p>
+
+                    <a href="https://akhilmonty.github.io/blockforge-privacy-policy/"
+                       class="button button-primary">
+                        View Privacy Policy
+                    </a>
+
+                </div>
+
+                <div class="project-icon">
+                    BF
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+
+            <div class="contact-box">
+
+                <h2 class="section-title">Let's Connect</h2>
+
+                <p>
+                    Have a question, suggestion, or feedback
+                    about one of our applications?
+                    We'd love to hear from you.
+                </p>
+
+                <a class="button button-primary"
+                   href="mailto:akhilmonty99@gmail.com">
+                    Contact AkhilStudio
+                </a>
+
+                <p style="margin-bottom: 0; margin-top: 20px;">
+                    <a class="email"
+                       href="mailto:akhilmonty99@gmail.com">
+                        akhilmonty99@gmail.com
+                    </a>
+                </p>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+
+            <div class="footer-links">
+                <a href="https://akhilmonty.github.io/blockforge-privacy-policy/">
+                    Privacy Policy
+                </a>
+
+                <a href="https://akhilmonty.github.io/blockforge-privacy-policy/terms.html">
+                    Terms of Service
+                </a>
+
+                <a href="/app-ads.txt">
+                    app-ads.txt
+                </a>
+
+                <a href="mailto:akhilmonty99@gmail.com">
+                    Contact
+                </a>
+            </div>
+
+            <p>
+                © 2026 AkhilStudio. All rights reserved.
+            </p>
+
+            <p style="margin-top: 5px;">
+                Designed with creativity and passion.
+            </p>
+
+        </div>
+    </footer>
+
+</body>
+</html>
